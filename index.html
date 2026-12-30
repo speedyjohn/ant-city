@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1efe8" />
+    <title>Ant City</title>
+    <meta
+      name="description"
+      content="An ant colony builds its own roads. Draw a wall across them and watch it find another way."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' fill='%231d2126'/%3E%3Ccircle cx='8' cy='8' r='6' fill='%23fff'/%3E%3Ccircle cx='8' cy='8' r='3.6' fill='%23c8321f'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main id="map">
+      <canvas id="ground" aria-hidden="true"></canvas>
+      <canvas
+        id="ants"
+        tabindex="0"
+        role="application"
+        aria-label="Map of the colony. Move with the arrow keys, Enter puts the pen down or lifts it."
+      ></canvas>
+    </main>
+
+    <aside>
+      <header>
+        <h1>Ant City</h1>
+        <p id="status" aria-live="polite"></p>
+      </header>
+
+      <nav id="scenes" aria-label="Maps"></nav>
+
+      <fieldset id="tools">
+        <legend>Draw on the map</legend>
+        <label><input type="radio" name="tool" value="wall" checked /><i class="wall"></i>Wall</label>
+        <label><input type="radio" name="tool" value="food" /><i class="food"></i>Food</label>
+        <label><input type="radio" name="tool" value="nest" /><i class="nest"></i>Nest</label>
+        <label><input type="radio" name="tool" value="erase" /><i class="erase"></i>Erase</label>
+      </fieldset>
+
+      <section id="result" aria-label="How good the roads are">
+        <p><output id="detour"></output> <span id="detour-label"></span></p>
+        <canvas id="chart" role="img" aria-label="How much longer their ways were over time"></canvas>
+        <label><input type="checkbox" id="route" />Show the shortest way</label>
+        <label><input type="checkbox" id="scent" />Show what they smell</label>
+        <div id="smells" hidden><span class="nest">way home</span><span>way to food</span></div>
+      </section>
+
+      <section id="habits" aria-label="The colony">
+        <label
+          >Ants <output></output
+          ><input type="range" id="ants-count" min="50" max="1500" step="50" value="600"
+        /></label>
+        <label
+          >Scent halves in <output></output><input type="range" id="memory" min="1" max="60" value="8"
+        /></label>
+        <label
+          >Curiosity <output></output><input type="range" id="curiosity" min="0" max="100" value="15"
+        /></label>
+      </section>
+
+      <div id="actions">
+        <button id="pause" type="button">Pause</button>
+        <button id="speed" type="button" aria-label="Speed"></button>
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="copy" type="button">Copy link</button>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
